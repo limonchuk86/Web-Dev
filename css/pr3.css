@@ -1,0 +1,373 @@
+/* Базове скидання стилів */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Roboto, Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #0f0f0f;
+}
+
+/* 1. ШАПКА */ 
+.yt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    height: 56px;
+    background-color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-left, .header-center, .header-right {
+    display: flex;
+    align-items: center;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.icon-btn:hover {
+    background-color: #f2f2f2;
+}
+
+.yt-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #0f0f0f;
+    font-weight: bold;
+    font-size: 20px;
+    letter-spacing: -0.5px;
+}
+
+.yt-icon {
+    background-color: #ff0000;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-right: 4px;
+    font-size: 14px;
+}
+
+.yt-ua {
+    font-size: 10px;
+    color: #606060;
+    margin-left: 2px;
+    font-weight: normal;
+}
+
+/* Пошуковий рядок */
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 40px;
+    overflow: hidden;
+    width: 500px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 16px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.search-btn {
+    background-color: #f8f8f8;
+    border: none;
+    border-left: 1px solid #ccc;
+    padding: 9px 20px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.search-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.mic-btn {
+    background-color: #f2f2f2;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-left: 12px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    background-color: #0056b3;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+/* 2. ОСНОВНИЙ КОНТЕЙНЕР */
+.yt-body {
+    display: flex;
+    min-height: calc(100vh - 56px);
+}
+
+/* 3. БОКОВА ПАНЕЛЬ */
+.yt-sidebar {
+    width: 240px;
+    padding: 12px;
+    flex-shrink: 0;
+    overflow-y: auto;
+}
+
+.sidebar-section {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.sidebar-title {
+    font-size: 16px;
+    font-weight: bold;
+    padding: 8px 12px;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    text-decoration: none;
+    color: #0f0f0f;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.sidebar-item:hover {
+    background-color: #f2f2f2;
+}
+
+.sidebar-item.active {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.sidebar-item .icon {
+    margin-right: 20px;
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
+
+.sub-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e5e5e5;
+    margin: 12px 0;
+}
+
+/* 4. КОНТЕНТНА ЧАСТИНА */
+.yt-main {
+    flex-grow: 1;
+    padding: 0 24px 40px 24px;
+    overflow-x: hidden;
+}
+
+/* Стрічка категорій (Chips) */
+.chips-wrapper {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 56px;
+    background-color: #fff;
+    z-index: 90;
+}
+
+.chip {
+    background-color: #f2f2f2;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chip:hover {
+    background-color: #e5e5e5;
+}
+
+.chip.active {
+    background-color: #0f0f0f;
+    color: #ffffff;
+}
+
+/* Сітка відео */
+.video-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.video-card {
+    /* 4 картки в ряд з урахуванням відступів (gap: 16px) */
+    flex: 1 1 calc(25% - 16px);
+    min-width: 250px;
+    cursor: pointer;
+    margin-bottom: 24px;
+}
+
+.thumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #eee;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.video-card:hover .thumbnail img {
+    transform: scale(1.03);
+}
+
+.duration {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+.video-info {
+    display: flex;
+    margin-top: 12px;
+    gap: 12px;
+}
+
+.channel-pic {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.video-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.video-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 6px;
+    color: #0f0f0f;
+}
+
+.channel-name, .video-meta {
+    font-size: 13px;
+    color: #606060;
+    line-height: 1.3;
+}
+
+/* 5. YOUTUBE SHORTS */
+.shorts-section {
+    margin-top: 20px;
+    border-top: 4px solid #f2f2f2;
+    padding-top: 24px;
+}
+
+.shorts-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.shorts-logo {
+    color: #ff0000;
+    font-size: 24px;
+}
+
+.shorts-grid {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+}
+
+.short-card {
+    flex: 1 1 calc(20% - 16px);
+    min-width: 180px;
+    cursor: pointer;
+}
+
+.short-card img {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+
+.short-card h4 {
+    font-size: 14px;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.short-card p {
+    font-size: 12px;
+    color: #606060;
+}

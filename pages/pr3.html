@@ -3,22 +3,309 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Практична робота 3</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <title>Практична та Лабораторна №3 - YouTube Flexbox</title>
+    <link rel="stylesheet" href="../css/pr3.css">
 </head>
 <body>
 
-    <div class="sticky-top">
-        <header>
-            <h1>Практична робота №3</h1>
-        </header>
+    <!-- Верхня панель (Header) -->
+    <header class="yt-header">
+        <div class="header-left">
+            <button class="icon-btn">☰</button>
+            <a href="../index.html" class="yt-logo" title="Повернутися на головну Web-Dev">
+                <span class="yt-icon">▶</span>
+                <span class="yt-text">Premium</span>
+                <sup class="yt-ua">UA</sup>
+            </a>
+        </div>
 
-        <nav>
-            <ul>
-                <li><a href="../index.html">Головна</a></li>
-                <li><a href="../index.html#about">Про мене</a></li>
-                <li><a href="../index.html#pr">Практичні роботи</a></li>
-                <li><a href="../index.html#labs">Лабораторні заняття</a></li>
-            </ul>
-        </nav>
+        <div class="header-center">
+            <div class="search-box">
+                <input type="text" placeholder="Пошук">
+                <button class="search-btn">🔍</button>
+            </div>
+            <button class="mic-btn">🎤</button>
+        </div>
+
+        <div class="header-right">
+            <button class="icon-btn">📹</button>
+            <button class="icon-btn">🔔</button>
+            <div class="user-avatar">О</div>
+        </div>
+    </header>
+
+    <!-- Основний контейнер (Sidebar + Content) -->
+    <div class="yt-body">
+        
+        <!-- Ліва бокова панель (Sidebar) -->
+        <aside class="yt-sidebar">
+            <div class="sidebar-section">
+                <a href="#" class="sidebar-item active">
+                    <span class="icon">🏠</span>
+                    <span>Головна</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="icon">⚡</span>
+                    <span>YouTube Shorts</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="icon">📺</span>
+                    <span>Підписки</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="icon">🎵</span>
+                    <span>YouTube Music</span>
+                </a>
+            </div>
+
+            <hr>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Ви &gt;</div>
+                <a href="#" class="sidebar-item">
+                    <span class="icon">👤</span>
+                    <span>Ваш канал</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="icon">🕒</span>
+                    <span>Історія</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="icon">▶️</span>
+                    <span>Ваші відео</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="icon">⏳</span>
+                    <span>Переглянути пізніше</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="icon">⬇️</span>
+                    <span>Завантаження</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="icon">👍</span>
+                    <span>Показати більше</span>
+                </a>
+            </div>
+
+            <hr>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Підписки</div>
+                <a href="#" class="sidebar-item">
+                    <span class="sub-avatar" style="background: #e67e22;">Ж</span>
+                    <span>WAS: Популярна...</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="sub-avatar" style="background: #2ecc71;">R</span>
+                    <span>ROZETKA</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="sub-avatar" style="background: #3498db;">К</span>
+                    <span>Клятий раціонал...</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="sub-avatar" style="background: #9b59b6;">G</span>
+                    <span>ROZETKA GAME...</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="sub-avatar" style="background: #e74c3c;">С</span>
+                    <span>Стерненко</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="sub-avatar" style="background: #34495e;">Б</span>
+                    <span>Бабель</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Головна частина з контентом -->
+        <main class="yt-main">
+            
+            <!-- Стрічка категорій (Chips) -->
+            <div class="chips-wrapper">
+                <button class="chip active">Усі</button>
+                <button class="chip">Ігри</button>
+                <button class="chip">Музика</button>
+                <button class="chip">Прямі трансляції</button>
+                <button class="chip">Новини</button>
+                <button class="chip">Пригодницький бойовик</button>
+                <button class="chip">Образотворче мистецтво</button>
+                <button class="chip">Мультфільми</button>
+                <button class="chip">Нещодавно завантажені</button>
+                <button class="chip">Ви дивилися</button>
+            </div>
+
+            <!-- Сітка основних відео (Flexbox) -->
+            <div class="video-grid">
+                
+                <!-- Відео 1 -->
+                <div class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://picsum.photos/seed/yt1/400/225" alt="Thumbnail">
+                        <span class="duration">18:42</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-pic" style="background: #c0392b;">W</div>
+                        <div class="video-text">
+                            <h3 class="video-title">Як звільнитися з боргів під час великої війни? | Економіка</h3>
+                            <p class="channel-name">WAS: Популярна історія</p>
+                            <p class="video-meta">150 тис. переглядів • 1 день тому</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Відео 2 -->
+                <div class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://picsum.photos/seed/yt2/400/225" alt="Thumbnail">
+                        <span class="duration">24:15</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-pic" style="background: #2980b9;">М</div>
+                        <div class="video-text">
+                            <h3 class="video-title">Що бісить Журналістку | Марія Малевська</h3>
+                            <p class="channel-name">Суспільне Харків</p>
+                            <p class="video-meta">42 тис. переглядів • 3 дні тому</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Відео 3 -->
+                <div class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://picsum.photos/seed/yt3/400/225" alt="Thumbnail">
+                        <span class="duration">45:10</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-pic" style="background: #27ae60;">Д</div>
+                        <div class="video-text">
+                            <h3 class="video-title">Які овочі вирощували в давнину: історія та міфи</h3>
+                            <p class="channel-name">Наука та Історія</p>
+                            <p class="video-meta">112 тис. переглядів • 5 днів тому</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Відео 4 -->
+                <div class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://picsum.photos/seed/yt4/400/225" alt="Thumbnail">
+                        <span class="duration">12:05</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-pic" style="background: #f39c12;">H</div>
+                        <div class="video-text">
+                            <h3 class="video-title">How to Get Stuff Done When You Have ADHD</h3>
+                            <p class="channel-name">How to ADHD</p>
+                            <p class="video-meta">524 тис. переглядів • 1 рік тому</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Відео 5 -->
+                <div class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://picsum.photos/seed/yt5/400/225" alt="Thumbnail">
+                        <span class="duration">31:20</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-pic" style="background: #8e44ad;">І</div>
+                        <div class="video-text">
+                            <h3 class="video-title">«Це така натура козацька — собі чуб і шаровари носити...»</h3>
+                            <p class="channel-name">Історія Без Міфів</p>
+                            <p class="video-meta">98 тис. переглядів • 2 дні тому</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Відео 6 -->
+                <div class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://picsum.photos/seed/yt6/400/225" alt="Thumbnail">
+                        <span class="duration">09:50</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-pic" style="background: #16a085;">M</div>
+                        <div class="video-text">
+                            <h3 class="video-title">Neo-Brutalism: The Rising Design Trend in Web Development</h3>
+                            <p class="channel-name">Malewicz</p>
+                            <p class="video-meta">74 тис. переглядів • 3 тижні тому</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Відео 7 -->
+                <div class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://picsum.photos/seed/yt7/400/225" alt="Thumbnail">
+                        <span class="duration">54:00</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-pic" style="background: #d35400;">П</div>
+                        <div class="video-text">
+                            <h3 class="video-title">Велика розмова про сучасний український театр та кіно</h3>
+                            <p class="channel-name">Культурний Подкаст</p>
+                            <p class="video-meta">65 тис. переглядів • 6 днів тому</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Відео 8 -->
+                <div class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://picsum.photos/seed/yt8/400/225" alt="Thumbnail">
+                        <span class="duration">15:33</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-pic" style="background: #7f8c8d;">D</div>
+                        <div class="video-text">
+                            <h3 class="video-title">Unveiling the Amazing Secret to Drawing the Perfect Portrait</h3>
+                            <p class="channel-name">Drawing Art Academy</p>
+                            <p class="video-meta">1.2 млн переглядів • 4 місяці тому</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Блок YouTube Shorts -->
+            <div class="shorts-section">
+                <div class="shorts-header">
+                    <span class="shorts-logo">⚡</span>
+                    <h2>YouTube Shorts</h2>
+                </div>
+                <div class="shorts-grid">
+                    <div class="short-card">
+                        <img src="https://picsum.photos/seed/sh1/250/440" alt="Short">
+                        <h4>Коли вперше налаштував Flexbox з першого разу 🔥</h4>
+                        <p>120 тис. переглядів</p>
+                    </div>
+                    <div class="short-card">
+                        <img src="https://picsum.photos/seed/sh2/250/440" alt="Short">
+                        <h4>Огляд нового сетапу для кодингу та ігор 💻</h4>
+                        <p>85 тис. переглядів</p>
+                    </div>
+                    <div class="short-card">
+                        <img src="https://picsum.photos/seed/sh3/250/440" alt="Short">
+                        <h4>Як працюють кастомні стіки на геймпаді 🎮</h4>
+                        <p>210 тис. переглядів</p>
+                    </div>
+                    <div class="short-card">
+                        <img src="https://picsum.photos/seed/sh4/250/440" alt="Short">
+                        <h4>Топ-3 фішки VS Code, про які ти не знав</h4>
+                        <p>45 тис. переглядів</p>
+                    </div>
+                    <div class="short-card">
+                        <img src="https://picsum.photos/seed/sh5/250/440" alt="Short">
+                        <h4>Студентські будні в ДУІКТ 📚</h4>
+                        <p>95 тис. переглядів</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
     </div>
+
+</body>
+</html>
