@@ -1,0 +1,92 @@
+@use '../variables' as *;
+
+.greeting-card {
+    width: 100%;
+    max-width: 920px;
+    background-color: $color-card-bg;
+    border: 1px solid $color-card-border;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-card;
+    backdrop-filter: blur(12px);
+    padding: $spacing-lg;
+
+    &__header {
+        text-align: center;
+        margin-bottom: $spacing-lg;
+    }
+
+    &__badge {
+        display: inline-block;
+        background-color: rgba(251, 191, 36, 0.16);
+        color: $color-accent-gold;
+        border: 1px solid rgba(251, 191, 36, 0.4);
+        padding: 4px $spacing-sm;
+        border-radius: $radius-pill;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: $spacing-xs;
+    }
+
+    &__title {
+        font-size: clamp(30px, 4.5vw, 48px);
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }
+
+    &__year {
+        color: $color-accent-gold;
+        text-shadow: $shadow-gold;
+    }
+
+    &__content {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: $spacing-lg;
+        align-items: center;
+
+        @media (max-width: 720px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__visual {
+        display: flex;
+        justify-content: center;
+    }
+
+    &__subtitle {
+        font-family: $font-script;
+        font-size: 32px;
+        color: $color-accent-gold;
+        font-weight: 400;
+        margin-bottom: $spacing-xs;
+    }
+
+    &__text {
+        color: $color-text-muted;
+        font-size: 15px;
+        margin-bottom: $spacing-md;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacing-sm;
+        margin-top: $spacing-md;
+    }
+
+    &__footer {
+        margin-top: $spacing-lg;
+        padding-top: $spacing-sm;
+        border-top: 1px solid $color-card-border;
+        text-align: right;
+    }
+
+    &__author {
+        font-family: $font-script;
+        font-size: 24px;
+        color: $color-text-muted;
+    }
+}

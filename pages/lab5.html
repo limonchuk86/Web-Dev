@@ -3,22 +3,160 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Лабораторна робота 5</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <title>Лабораторна робота №5 — Portfolio UI (Home)</title>
+    <!-- Оригінальний шрифт шаблону Heebo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/lab5.css">
 </head>
 <body>
 
-    <div class="sticky-top">
-        <header>
-            <h1>Лабораторна робота №5</h1>
-        </header>
-
-        <nav>
-            <ul>
-                <li><a href="../index.html">Головна</a></li>
-                <li><a href="../index.html#about">Про мене</a></li>
-                <li><a href="../index.html#pr">Практичні роботи</a></li>
-                <li><a href="../index.html#labs">Лабораторні заняття</a></li>
-            </ul>
+    <!-- Навігація -->
+    <header class="portfolio-header">
+        <a href="../index.html" class="back-hub">← Web-Dev</a>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Відкрити меню">☰</button>
+        <nav class="portfolio-nav" id="portfolioNav">
+            <a href="#works">Роботи</a>
+            <a href="#posts">Блог</a>
+            <a href="#contact">Контакти</a>
         </nav>
-    </div>
+    </header>
+
+    <!-- Перший екран (Hero Section) -->
+    <section class="hero-section container">
+        <div class="hero-content">
+            <h1>Привіт, я Олександр,<br>Software Engineer</h1>
+            <p>
+                Студент спеціальності «Інженерія програмного забезпечення» в ДУІКТ. 
+                Розробляю веб-інтерфейси на HTML5/CSS3, вивчаю алгоритми на C++, Python та C# 
+                і створюю зручні цифрові продукти.
+            </p>
+            <a href="https://github.com/limonchuk86/Web-Dev" target="_blank" rel="noopener noreferrer" class="btn-primary">Переглянути GitHub</a>
+        </div>
+        <div class="hero-image">
+            <img src="../images/IMG20260712164022.jpg" alt="Олександр Кузьменко">
+        </div>
+    </section>
+
+    <!-- Секція останніх дописів (Recent Posts) -->
+    <section id="posts" class="recent-posts-wrapper">
+        <div class="container">
+            <div class="section-top">
+                <h2>Останні дописи</h2>
+                <a href="../index.html#labs" class="view-all">Переглянути всі</a>
+            </div>
+
+            <div class="posts-grid">
+                <article class="post-card">
+                    <h3>Побудова складних сіток за допомогою CSS Grid</h3>
+                    <div class="post-meta">
+                        <span>Лабораторна №4</span>
+                        <span class="divider">|</span>
+                        <span>CSS Grid, Типографіка</span>
+                    </div>
+                    <p>
+                        Реалізація інтерактивного тижневого планера Weekly Plan із точним 
+                        дотриманням пропорцій шаблону, кастомними чекбоксами та гнучкими одиницями виміру.
+                    </p>
+                </article>
+
+                <article class="post-card">
+                    <h3>Верстка головної сторінки YouTube на Flexbox</h3>
+                    <div class="post-meta">
+                        <span>Практична та ЛР №3</span>
+                        <span class="divider">|</span>
+                        <span>Flexbox, UI-компоненти</span>
+                    </div>
+                    <p>
+                        Відтворення структури відеохостингу: фіксована шапка з пошуком, бокова панель 
+                        підписок, стрічка фільтрів, адаптивна сітка відеокарток та блок Shorts.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секція вибраних робіт (Featured Works) -->
+    <section id="works" class="featured-works container">
+        <h2>Вибрані роботи</h2>
+
+        <article class="work-item">
+            <a href="lab4.html" class="work-thumb">
+                <img src="https://picsum.photos/seed/plannergrid/480/360" alt="Weekly Plan CSS Grid">
+            </a>
+            <div class="work-details">
+                <h3><a href="lab4.html">Планер завдань «Weekly Plan»</a></h3>
+                <div class="work-meta">
+                    <span class="year-badge">2026</span>
+                    <span class="work-category">CSS Grid • Web Design</span>
+                </div>
+                <p>
+                    Інтерактивний веб-планер на тиждень із розділом пріоритетних цілей, списком 
+                    поточних завдань, клікабельними чекбоксами та редагованими блоками для кожного дня тижня.
+                </p>
+            </div>
+        </article>
+
+        <article class="work-item">
+            <a href="pr3.html" class="work-thumb">
+                <img src="https://picsum.photos/seed/ytclone/480/360" alt="YouTube Flexbox Clone">
+            </a>
+            <div class="work-details">
+                <h3><a href="pr3.html">Клон інтерфейсу YouTube</a></h3>
+                <div class="work-meta">
+                    <span class="year-badge">2026</span>
+                    <span class="work-category">Flexbox • Frontend</span>
+                </div>
+                <p>
+                    Багатокомпонентний макет головної сторінки YouTube із використанням гнучких 
+                    контейнерів Flexbox, навігаційним меню, панеллю категорій та секцією вертикальних відео Shorts.
+                </p>
+            </div>
+        </article>
+
+        <article class="work-item">
+            <a href="lab1.html" class="work-thumb">
+                <img src="https://picsum.photos/seed/regformui/480/360" alt="Форма реєстрації та розклад">
+            </a>
+            <div class="work-details">
+                <h3><a href="lab1.html">Стилізована форма реєстрації та Webhook</a></h3>
+                <div class="work-meta">
+                    <span class="year-badge">2026</span>
+                    <span class="work-category">HTML5 Forms • CSS3</span>
+                </div>
+                <p>
+                    Валідована форма реєстрації користувача з інтеграцією тестування POST-запитів 
+                    через Webhook.site, плавними CSS-переходами, тінями та акцентами при фокусі.
+                </p>
+            </div>
+        </article>
+    </section>
+
+    <!-- Підвал (Footer) -->
+    <footer id="contact" class="portfolio-footer">
+        <div class="social-links">
+            <a href="https://github.com/limonchuk86" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://t.me/limonchuk86" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </a>
+            <a href="mailto:kuzmenkosasha033@gmail.com" aria-label="Email">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </a>
+        </div>
+        <p class="copyright">Copyright ©2026 limonchuk</p>
+    </footer>
+
+    <script>
+        const burgerBtn = document.getElementById('burgerBtn');
+        const portfolioNav = document.getElementById('portfolioNav');
+
+        burgerBtn.addEventListener('click', () => {
+            portfolioNav.classList.toggle('portfolio-nav--open');
+            burgerBtn.textContent = portfolioNav.classList.contains('portfolio-nav--open') ? '✕' : '☰';
+        });
+    </script>
+</body>
+</html>

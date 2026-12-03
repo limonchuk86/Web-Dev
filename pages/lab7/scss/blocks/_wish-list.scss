@@ -1,0 +1,28 @@
+@use '../variables' as *;
+
+.wish-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        background-color: rgba(255, 255, 255, 0.05);
+        padding: 10px $spacing-sm;
+        border-radius: $radius-sm;
+        font-size: 14px;
+
+        &--highlight {
+            border-left: 3px solid $color-accent-gold;
+            background-color: rgba(251, 191, 36, 0.1);
+            font-weight: 600;
+        }
+    }
+
+    &__icon {
+        font-size: 18px;
+    }
+}

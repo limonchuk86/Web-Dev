@@ -1,0 +1,37 @@
+@use '../variables' as *;
+
+.gift-box {
+    display: none;
+    margin-top: $spacing-md;
+    padding: $spacing-sm $spacing-md;
+    background-color: rgba(56, 189, 248, 0.12);
+    border: 1px dashed $color-accent-cyan;
+    border-radius: $radius-md;
+
+    &--visible {
+        display: block;
+    }
+
+    &__title {
+        font-size: 16px;
+        color: $color-accent-cyan;
+        margin-bottom: 4px;
+    }
+
+    &__text {
+        font-size: 14px;
+        color: $color-text-muted;
+        margin-bottom: $spacing-xs;
+    }
+
+    &__code {
+        display: inline-block;
+        background-color: $color-bg-dark;
+        color: $color-accent-gold;
+        padding: 4px 10px;
+        border-radius: $radius-sm;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+}

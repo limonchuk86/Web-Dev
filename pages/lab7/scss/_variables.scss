@@ -1,0 +1,38 @@
+// Кольорова палітра
+$color-bg-dark: #071324;
+$color-bg-gradient-top: #09192f;
+$color-bg-gradient-bottom: #132d4e;
+
+$color-card-bg: rgba(255, 255, 255, 0.07);
+$color-card-border: rgba(255, 255, 255, 0.18);
+
+$color-text-main: #f8fafc;
+$color-text-muted: #cbd5e1;
+
+$color-accent-gold: #fbbf24;
+$color-accent-red: #ef4444;
+$color-accent-red-hover: #dc2626;
+$color-accent-cyan: #38bdf8;
+$color-tree-green: #15803d;
+$color-tree-green-dark: #166534;
+$color-tree-trunk: #78350f;
+
+// Типографіка
+$font-main: 'Montserrat', sans-serif;
+$font-script: 'Marck Script', cursive;
+
+// Відступи та геометрія
+$spacing-xs: 8px;
+$spacing-sm: 14px;
+$spacing-md: 24px;
+$spacing-lg: 36px;
+
+$radius-sm: 8px;
+$radius-md: 16px;
+$radius-lg: 24px;
+$radius-pill: 999px;
+
+// Тіні та анімації
+$shadow-card: 0 24px 60px rgba(0, 0, 0, 0.45);
+$shadow-gold: 0 0 20px rgba(251, 191, 36, 0.75);
+$transition-base: 0.25s ease;

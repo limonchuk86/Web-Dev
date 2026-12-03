@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна та Практична №6 — CSS Sprite Animation (Pokémon)</title>
+    <link rel="stylesheet" href="../css/lab6.css">
+</head>
+<body>
+
+    <header class="page-topbar">
+        <a href="../index.html" class="back-link">← Повернутися на головну Web-Dev</a>
+        <h1>Лабораторна та Практична №6: Анімація спрайтів Pokémon</h1>
+        <div class="controls">
+            <button id="toggleAnimBtn" class="control-btn">⏸ Пауза</button>
+        </div>
+    </header>
+
+    <main class="stage-wrapper">
+        <!-- Головна анімована сцена -->
+        <div class="scene" id="pokemonScene">
+            
+            <!-- Зоряне небо (проявляється вночі) -->
+            <div class="stars"></div>
+
+            <!-- Сонце та Місяць -->
+            <div class="sun"></div>
+            <div class="moon"></div>
+
+            <!-- Анімовані хмари (спрайт-фон через background-position) -->
+            <div class="clouds-layer"></div>
+
+            <!-- Далекі гори (паралакс) -->
+            <div class="mountains-layer"></div>
+
+            <!-- Літаючий персонаж: Чарізард (спрайт з pokemondb.net) -->
+            <div class="charizard-wrapper">
+                <div class="charizard-sprite" title="Charizard Sprite (pokemondb.net)"></div>
+                <div class="fire-breath"></div>
+            </div>
+
+            <!-- Біжучий персонаж: Пікачу (спрайт з pokemondb.net) -->
+            <div class="pikachu-wrapper">
+                <div class="electric-aura"></div>
+                <div class="pikachu-sprite" title="Pikachu Sprite (pokemondb.net)"></div>
+            </div>
+
+            <!-- Покебол (4-кадровий sprite sheet через steps(4)) -->
+            <div class="pokeball-wrapper">
+                <div class="pokeball-sprite" title="Pokéball Sprite Sheet"></div>
+            </div>
+
+            <!-- Рухомий ґрунт і трава -->
+            <div class="ground-grass"></div>
+            <div class="ground-dirt"></div>
+
+        </div>
+
+        <p class="scene-caption">
+            Спрайти персонажів завантажено з <strong>pokemondb.net</strong>. 
+            Використано <code>@keyframes</code>, покадрову зміну <code>background-position</code> (<code>steps()</code>), трансформації та циклічну анімацію неба й паралаксу.
+        </p>
+    </main>
+
+    <!-- Мінімальний JS виключно для UX-кнопки паузи -->
+    <script>
+        const btn = document.getElementById('toggleAnimBtn');
+        const scene = document.getElementById('pokemonScene');
+
+        btn.addEventListener('click', () => {
+            scene.classList.toggle('paused');
+            if (scene.classList.contains('paused')) {
+                btn.textContent = '▶ Продовжити';
+            } else {
+                btn.textContent = '⏸ Пауза';
+            }
+        });
+    </script>
+
+</body>
+</html>

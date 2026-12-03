@@ -1,0 +1,15 @@
+@use 'variables' as *;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: $font-main;
+    color: $color-text-main;
+    background: linear-gradient(160deg, $color-bg-gradient-top 0%, $color-bg-gradient-bottom 100%);
+    min-height: 100vh;
+    line-height: 1.6;
+}

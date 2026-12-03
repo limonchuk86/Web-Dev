@@ -1,0 +1,35 @@
+@use '../variables' as *;
+
+.btn {
+    border: none;
+    padding: 12px 20px;
+    border-radius: $radius-sm;
+    font-family: $font-main;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color $transition-base, transform $transition-base;
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+
+    &--primary {
+        background-color: $color-accent-red;
+        color: $color-text-main;
+
+        &:hover {
+            background-color: $color-accent-red-hover;
+        }
+    }
+
+    &--secondary {
+        background-color: rgba(255, 255, 255, 0.12);
+        color: $color-text-main;
+        border: 1px solid $color-card-border;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+    }
+}

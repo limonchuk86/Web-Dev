@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №7 — Новорічна листівка (BEM + SCSS)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="page">
+
+    <!-- Анімований снігопад -->
+    <div class="page__snow" aria-hidden="true">
+        <span class="page__flake page__flake--1">❄</span>
+        <span class="page__flake page__flake--2">❅</span>
+        <span class="page__flake page__flake--3">❆</span>
+        <span class="page__flake page__flake--4">❄</span>
+        <span class="page__flake page__flake--5">❅</span>
+        <span class="page__flake page__flake--6">❆</span>
+        <span class="page__flake page__flake--7">❄</span>
+        <span class="page__flake page__flake--8">❅</span>
+    </div>
+
+    <header class="page__topbar">
+        <a href="../../index.html" class="page__back-link">← Повернутися на головну Web-Dev</a>
+    </header>
+
+    <main class="page__main">
+        <article class="greeting-card">
+            <header class="greeting-card__header">
+                <span class="greeting-card__badge">Зимові свята</span>
+                <h1 class="greeting-card__title">
+                    З Новим <span class="greeting-card__year">2027</span> Роком!
+                </h1>
+            </header>
+
+            <div class="greeting-card__content">
+                <!-- Блок ялинки -->
+                <div class="greeting-card__visual">
+                    <div class="tree">
+                        <div class="tree__star">★</div>
+                        <div class="tree__tier tree__tier--top">
+                            <span class="tree__bauble tree__bauble--gold"></span>
+                        </div>
+                        <div class="tree__tier tree__tier--middle">
+                            <span class="tree__bauble tree__bauble--red"></span>
+                            <span class="tree__bauble tree__bauble--cyan"></span>
+                        </div>
+                        <div class="tree__tier tree__tier--bottom">
+                            <span class="tree__bauble tree__bauble--gold"></span>
+                            <span class="tree__bauble tree__bauble--red"></span>
+                            <span class="tree__bauble tree__bauble--cyan"></span>
+                        </div>
+                        <div class="tree__trunk"></div>
+                    </div>
+                </div>
+
+                <!-- Текстова частина листівки -->
+                <div class="greeting-card__body">
+                    <h2 class="greeting-card__subtitle">Нехай новий рік принесе світло й натхнення</h2>
+                    <p class="greeting-card__text">
+                        Бажаю, щоб 2027 рік відкрив нові горизонти, подарував міцне здоров’я, 
+                        стабільність та впевненість у кожному кроці. Нехай усі задуми втілюються легко, 
+                        а поруч завжди будуть надійні друзі та близькі люди.
+                    </p>
+
+                    <ul class="wish-list">
+                        <li class="wish-list__item wish-list__item--highlight">
+                            <span class="wish-list__icon">✨</span>
+                            <span>Миру, тепла та затишку у кожній оселі</span>
+                        </li>
+                        <li class="wish-list__item">
+                            <span class="wish-list__icon">🚀</span>
+                            <span>Успішних проєктів, чистого коду та легких сесій</span>
+                        </li>
+                        <li class="wish-list__item">
+                            <span class="wish-list__icon">🎁</span>
+                            <span>Яскравих вражень і здійснення найзаповітніших мрій</span>
+                        </li>
+                    </ul>
+
+                    <div class="greeting-card__actions">
+                        <button type="button" class="btn btn--primary" id="openGiftBtn">
+                            🎁 Відкрити новорічне побажання
+                        </button>
+                        <button type="button" class="btn btn--secondary" id="toggleLightsBtn">
+                            ✨ Увімкнути вогники
+                        </button>
+                    </div>
+
+                    <!-- Інтерактивний блок подарунка -->
+                    <div class="gift-box" id="giftBox">
+                        <h3 class="gift-box__title">Святковий бонус на 2027 рік!</h3>
+                        <p class="gift-box__text">
+                            Твій персональний заряд удачі активовано: 365 днів натхнення, 
+                            нуль критичних багів і максимум приємних сюрпризів.
+                        </p>
+                        <span class="gift-box__code">PROMO: HAPPY-2027</span>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="greeting-card__footer">
+                <p class="greeting-card__author">З найкращими побажаннями, Олександр Кузьменко</p>
+            </footer>
+        </article>
+    </main>
+
+    <script>
+        const openGiftBtn = document.getElementById('openGiftBtn');
+        const giftBox = document.getElementById('giftBox');
+        const toggleLightsBtn = document.getElementById('toggleLightsBtn');
+        const tree = document.querySelector('.tree');
+
+        openGiftBtn.addEventListener('click', () => {
+            giftBox.classList.toggle('gift-box--visible');
+            openGiftBtn.textContent = giftBox.classList.contains('gift-box--visible')
+                ? '🎄 Сховати побажання'
+                : '🎁 Відкрити новорічне побажання';
+        });
+
+        toggleLightsBtn.addEventListener('click', () => {
+            tree.classList.toggle('tree--glow');
+            toggleLightsBtn.textContent = tree.classList.contains('tree--glow')
+                ? '🌙 Приглушити вогники'
+                : '✨ Увімкнути вогники';
+        });
+    </script>
+
+</body>
+</html>
